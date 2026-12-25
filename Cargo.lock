@@ -465,7 +465,7 @@ checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
 
 [[package]]
 name = "campus-cli"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "anstyle",
  "assert_cmd",
@@ -490,12 +490,13 @@ dependencies = [
  "tokio",
  "unicode-width",
  "url",
+ "winresource",
  "zeroize",
 ]
 
 [[package]]
 name = "campus-core"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "jiff 0.2.46",
  "proptest",
@@ -509,7 +510,7 @@ dependencies = [
 
 [[package]]
 name = "campus-db"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "argon2",
  "campus-core",
@@ -530,7 +531,7 @@ dependencies = [
 
 [[package]]
 name = "campus-mcp"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "campus-service",
  "rmcp",
@@ -539,7 +540,7 @@ dependencies = [
 
 [[package]]
 name = "campus-net"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "base64 0.22.1",
  "campus-core",
@@ -568,7 +569,7 @@ dependencies = [
 
 [[package]]
 name = "campus-service"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "campus-core",
  "campus-db",
@@ -581,7 +582,7 @@ dependencies = [
 
 [[package]]
 name = "campus-sync"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "campus-core",
  "campus-db",
@@ -4522,6 +4523,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8c3b93199df0ab874cdf0c6a94f0a0dc3423fe41f1cafb62b8bd7b1deb277aef"
 dependencies = [
  "memchr",
+]
+
+[[package]]
+name = "winresource"
+version = "0.1.34"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a2bc6d36480b829272a5bdabf08e6dca8004761c1da7e35efef800540c66221b"
+dependencies = [
+ "version_check",
 ]
 
 [[package]]

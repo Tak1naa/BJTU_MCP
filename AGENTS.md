@@ -11,7 +11,7 @@
 
 ```powershell
 $ErrorActionPreference = 'Stop'
-$version = '1.1.0'
+$version = '1.1.1'
 $name = "bjtu-mcp-$version-windows-x64.zip"
 $lines = @(Get-Content .\SHA256SUMS.txt | Where-Object {
     $_ -match ('^[a-fA-F0-9]{64}  ' + [regex]::Escape($name) + '$')

@@ -37,6 +37,9 @@ zeroize.workspace = true
 url.workspace = true
 [target.'cfg(windows)'.dependencies]
 crossterm = { version = "0.29", default-features = false, features = ["windows"] }
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = { version = "0.1.34", default-features = false }
 [build-dependencies]
 clap = { version = "4", features = ["derive", "env"] }
 clap_complete = "4"

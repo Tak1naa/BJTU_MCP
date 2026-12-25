@@ -7,6 +7,15 @@ fn main() {
     {
         panic!("developer capture/test clock must not be enabled in release builds");
     }
+    #[cfg(windows)]
+    if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows") {
+        let icon = "../../packaging/windows/campus.ico";
+        println!("cargo:rerun-if-changed={icon}");
+        winresource::WindowsResource::new()
+            .set_icon(icon)
+            .compile()
+            .expect("embed campus.ico");
+    }
     let out = std::path::PathBuf::from(std::env::var_os("OUT_DIR").unwrap());
     let mut cmd = args::Args::command();
     for shell in [
