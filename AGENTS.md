@@ -31,7 +31,7 @@ if ($LASTEXITCODE) { throw 'MCP unavailable' }
 
 ## 二、登录由用户完成
 
-请用户在独立的本地交互式 PowerShell 中，进入刚才的安装路径，执行 [README 的本人登录步骤](README.md#二本人登录)，然后执行 `.\campus.exe agent init` 和 `.\campus.exe agent refresh`。给出实际路径。用户自行输入学号、密码和验证码，只需反馈成功与否。不要保存登录输出、凭据或截图。已有匹配账号和可用缓存时可跳过登录。
+请用户在独立的本地交互式 PowerShell 中，进入刚才的安装路径，执行 [README 的本人登录步骤](README.md#2-本人登录)，然后执行 `.\campus.exe agent init` 和 `.\campus.exe agent refresh`。给出实际路径。用户自行输入学号、密码和验证码，只需反馈成功与否。不要保存登录输出、凭据或截图。已有匹配账号和可用缓存时可跳过登录。
 
 `CAMPUS_AGENT_ACCOUNT` 必须与本地已登录账号一致。用户在终端设置的临时变量只对子进程生效。桌面客户端需从用户环境继承变量并重启。不要在全局指令、项目文件、命令历史或示例里写入真实学号。
 

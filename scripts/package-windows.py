@@ -41,7 +41,7 @@ def main() -> None:
         package.write(windows / "README.txt", "README.txt")
         for name in (
             "LICENSE", "README.md", "SECURITY.md", "CONTRIBUTING.md", "AGENTS.md",
-            "CHANGELOG.md", "docs/images/cli-icon.png",
+            "CHANGELOG.md", "docs/images/cli-icon.png", "docs/images/cli-terminal-preview.png",
             "integrations/codex/config.example.toml",
             "integrations/codex/campus-assistant/SKILL.md",
             "integrations/codex/automations.md", "integrations/prepare-program.py",
