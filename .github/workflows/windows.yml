@@ -1,0 +1,44 @@
+name: Windows x64
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONUTF8: "1"
+jobs:
+  windows:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [test, build]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.task }}
+      - if: matrix.task == 'test'
+        run: |
+          cargo fmt --all --check
+          if ($LASTEXITCODE) { exit 1 }
+          cargo test --locked --workspace
+      - if: matrix.task == 'build'
+        run: cargo build --locked --release -p campus-cli
+      - if: matrix.task == 'build'
+        run: python scripts/package-windows.py target/release/campus.exe
+      - if: matrix.task == 'build'
+        run: |
+          Expand-Archive artifacts/packages/*.zip -DestinationPath '校园 MCP'
+          python scripts/agent-smoke.py '.\校园 MCP\campus.exe'
+      - if: matrix.task == 'build'
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64
+          path: artifacts/packages/*
+          if-no-files-found: error

@@ -1,0 +1,9 @@
+[package]
+name="campus-mcp"
+version.workspace=true
+edition.workspace=true
+license.workspace=true
+[dependencies]
+serde_json.workspace=true
+campus-service={path="../campus-service"}
+rmcp={version="3.17",default-features=false,features=["server","transport-io"]}

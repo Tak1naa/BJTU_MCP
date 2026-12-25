@@ -1,0 +1,17 @@
+/target/
+/artifacts/
+__pycache__/
+/scripts/__pycache__/
+
+/fuzz/target/
+/fuzz/corpus/
+/fuzz/artifacts/
+.env*
+*.db*
+*.sqlite*
+*.enc.json
+*.onnx
+.venv/
+*.pem
+*.key
+*.log
