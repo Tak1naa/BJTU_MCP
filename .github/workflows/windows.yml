@@ -34,7 +34,15 @@ jobs:
         run: python scripts/package-windows.py target/release/campus.exe
       - if: matrix.task == 'build'
         run: |
+          $archive = Get-Item artifacts/packages/*.zip
+          $hash = (Get-FileHash $archive.FullName -Algorithm SHA256).Hash
+          if ((Get-Content artifacts/packages/SHA256SUMS.txt) -ne "$hash  $($archive.Name)") { throw 'Hash mismatch' }
           Expand-Archive artifacts/packages/*.zip -DestinationPath '校园 MCP'
+          Get-ChildItem '校园 MCP' -Recurse -Filter *.ps1 | ForEach-Object {
+            $null = [scriptblock]::Create((Get-Content $_.FullName -Raw))
+          }
+          & '.\校园 MCP\campus.exe' --version
+          if ($LASTEXITCODE) { exit 1 }
           python scripts/agent-smoke.py '.\校园 MCP\campus.exe'
       - if: matrix.task == 'build'
         uses: actions/upload-artifact@v4

@@ -1,0 +1,16 @@
+name: 问题反馈
+description: 反馈安装、同步或 MCP 调用问题
+body:
+  - type: markdown
+    attributes:
+      value: 请勿上传真实账号、登录输出或数据库。安全问题请使用仓库 Security 页面私密反馈。
+  - type: input
+    attributes:
+      label: 系统、程序版本与客户端
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 复现步骤、预期结果和实际表现
+    validations:
+      required: true

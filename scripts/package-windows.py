@@ -2,6 +2,7 @@
 """Package a Windows x64 PE executable and its optional PowerShell launcher."""
 
 import argparse
+import hashlib
 import struct
 import tomllib
 import zipfile
@@ -38,14 +39,23 @@ def main() -> None:
         package.write(windows / "campus.ico", "campus.ico")
         package.write(windows / "campus.ps1", "campus.ps1")
         package.write(windows / "README.txt", "README.txt")
-        package.write(ROOT / "LICENSE", "LICENSE")
+        for name in (
+            "LICENSE", "README.md", "SECURITY.md", "CONTRIBUTING.md", "AGENTS.md",
+            "CHANGELOG.md", "docs/images/cli-icon.png",
+            "integrations/codex/config.example.toml",
+            "integrations/codex/campus-assistant/SKILL.md",
+            "integrations/codex/automations.md", "integrations/prepare-program.py",
+            "integrations/memu/README.md", "integrations/memu/index.py",
+            "integrations/memu/load.py", "integrations/memu/requirements.txt",
+            "integrations/memu/setup.ps1",
+        ):
+            package.write(ROOT / name, name)
     if archive.stat().st_size > MAX_BYTES:
         archive.unlink()
         raise SystemExit("ZIP exceeds 20 MB")
     with zipfile.ZipFile(archive) as package:
         if package.testzip() is not None:
             raise SystemExit("invalid ZIP")
-    import hashlib
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
     (args.output / "SHA256SUMS.txt").write_text(f"{digest}  {archive.name}\n", encoding="ascii")
     print(archive)

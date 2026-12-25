@@ -1,0 +1,8 @@
+name: 功能建议
+description: 分享一个希望解决的校园场景
+body:
+  - type: textarea
+    attributes:
+      label: 你遇到了什么问题？希望怎样操作？
+    validations:
+      required: true

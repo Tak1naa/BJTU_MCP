@@ -1,4 +1,5 @@
+# 请将 command 改成解压后的实际绝对路径。
 [mcp_servers.campus]
-command = "campus"
+command = 'D:\Apps\BJTU_MCP\campus.exe'
 args = ["mcp"]
 env_vars = ["CAMPUS_AGENT_ACCOUNT", "CAMPUS_AGENT_ALLOW", "CAMPUS_COHORT", "CAMPUS_PROGRAM_IDS", "CAMPUS_SLEEP"]
