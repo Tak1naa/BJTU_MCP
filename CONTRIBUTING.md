@@ -1,7 +1,7 @@
 # 贡献指南 (Contributing)
 
 感谢你对 **交大自由行（BJTU Self Service）** 的关注与支持！
-本仓库主分支维护基于 Rust 构建的校园服务终端 & TUI 客户端与本地 MCP 服务端「交大自由行 MCP」（`campus`），默认启用 `full`、`keyring` 与 `media` 功能，当前提供 Windows x64 便携版（原 CLI / TUI 客户端详见 [BJTUselfService-Lite](https://github.com/Tak1naa/BJTUselfService-Lite)）。
+本仓库主分支维护基于 Rust 构建的校园服务终端 & TUI 客户端与本地 MCP 服务端「交大自由行 MCP」（`campus`），默认启用 `full`、`keyring` 与 `media` 功能，当前提供 Linux x86_64 与 Windows x64 安装包（原 CLI / TUI 客户端详见 [BJTUselfService-Lite](https://github.com/Tak1naa/BJTUselfService-Lite)）。
 
 ---
 
@@ -49,6 +49,17 @@ python -X utf8 scripts/agent-smoke.py '.\校园 MCP\campus.exe'
 ```
 
 发布产物位于 `artifacts/packages/`。新增配套文件须同步维护打包白名单，严禁将本机数据库、登录配置、真实邮件、模型文件及个人培养方案打入发布包。
+
+### Linux x86_64 静态发布构建与打包
+
+安装 Rust 稳定版、Python 3.11+、musl-tools、binutils、dpkg、rpm 与 cpio 后在仓库根目录执行。
+
+```bash
+rustup target add x86_64-unknown-linux-musl
+cargo build --locked --release --target x86_64-unknown-linux-musl -p campus-cli
+python3 scripts/package-linux.py target/x86_64-unknown-linux-musl/release/campus --output artifacts/linux
+bash scripts/test-linux.sh artifacts/linux
+```
 
 ### 工作区 Crate 划分
 

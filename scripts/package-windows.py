@@ -42,7 +42,7 @@ def main() -> None:
         for name in (
             "LICENSE", "README.md", "SECURITY.md", "CONTRIBUTING.md", "AGENTS.md",
             "CHANGELOG.md", "docs/images/cli-icon.png", "docs/images/cli-terminal-preview.png",
-            "integrations/codex/config.example.toml",
+            "integrations/codex/config.example.toml", "integrations/codex/config.linux.toml",
             "integrations/codex/campus-assistant/SKILL.md",
             "integrations/codex/automations.md", "integrations/prepare-program.py",
             "integrations/memu/README.md", "integrations/memu/index.py",

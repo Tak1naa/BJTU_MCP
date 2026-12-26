@@ -15,10 +15,11 @@
   <a href="https://github.com/Tak1naa/BJTU_MCP/stargazers"><img src="https://img.shields.io/github/stars/Tak1naa/BJTU_MCP?logo=github&label=Stars" alt="GitHub Stars"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=flat" alt="MIT License"></a>
   <a href="https://github.com/Tak1naa/BJTU_MCP/actions/workflows/windows.yml"><img src="https://github.com/Tak1naa/BJTU_MCP/actions/workflows/windows.yml/badge.svg" alt="Windows x64 CI"></a>
+  <a href="https://github.com/Tak1naa/BJTU_MCP/actions/workflows/linux.yml"><img src="https://github.com/Tak1naa/BJTU_MCP/actions/workflows/linux.yml/badge.svg" alt="Linux x86_64 CI"></a>
   <br>
   <img src="https://img.shields.io/badge/Rust-2024%20Edition-dea584?logo=rust&logoColor=white" alt="Rust">
   <img src="https://img.shields.io/badge/MCP-stdio-2ea44f" alt="MCP stdio">
-  <img src="https://img.shields.io/badge/Platform-Windows%20x64-555555" alt="Windows x64">
+  <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20x64-555555" alt="Linux / Windows x64">
 </p>
 
 ---
@@ -27,7 +28,7 @@
 
 本项目是北京交通大学校园自助服务客户端 [BJTUselfService-Lite · 交大自由行轻量版](https://github.com/Tak1naa/BJTUselfService-Lite) 的 **Rust 原生 MCP 扩展分支**（`BJTU_MCP`），面向需要高效查课、追作业、收邮件、核对学分及使用 AI Agent 自动编排个人日程的同学，保留原有 CLI 命令行与全屏 TUI 工作台，新增 **本地 MCP 服务端、个人计划与记忆管理、定时提醒及学业核对**。
 
-主分支 `main` 统一维护 Rust 工作区，命令行名保持简短的 `campus`。Windows x64 便携版默认编入完整 MCP 功能，直接运行 `campus.exe` 进入全屏工作台，使用 `campus.exe mcp` 由 Codex 等客户端通过标准输入输出（`stdio`）拉起服务，**无需单独部署数据库、开放网络端口或配置大模型 API Key**。
+主分支 `main` 统一维护 Rust 工作区，命令行名保持简短的 `campus`。Linux / Windows x64 便携版默认编入完整 MCP 功能，直接运行 `campus.exe` 进入全屏工作台，使用 `campus.exe mcp` 由 Codex 等客户端通过标准输入输出（`stdio`）拉起服务，**无需单独部署数据库、开放网络端口或配置大模型 API Key**。
 
 本项目为非营利开源软件，统一身份认证、SM2 密码加密与本地缓存均**在用户本地设备完成**。接入外部 AI 客户端后，获准查询的内容可能随对话发送至用户所选的模型服务商。请按实际使用需求开放权限，切勿将 MIS 密码、验证码及会话票据交给 AI Agent。
 
@@ -77,11 +78,14 @@
 
 ## 支持平台与安装包形态
 
-Windows x64 二进制由 GitHub Actions 原生构建，发布包附带 **`SHA256SUMS.txt`** 校验文件。
+Windows x64 二进制由 GitHub Actions 原生构建，Linux x86_64 采用 musl 静态链接。发布包附带 **`SHA256SUMS.txt`** 校验文件。
 
 | 平台 | 发布文件示例（`1.1.1`） | 压缩 / 安装说明 | 二进制特性 |
 | --- | --- | --- | --- |
 | **Windows 10 / 11 (x64)** | `bjtu-mcp-1.1.1-windows-x64.zip` | 绿色压缩包，内含 `campus.exe`、专属图标、PowerShell 启动脚本、Codex 配置示例与配套 Skill | 原生 x86-64 PE，CLI / TUI / MCP 单文件集成 |
+| **Linux (Debian / Ubuntu)** | `bjtu-mcp_1.1.1_amd64.deb` | 系统安装包，含 Shell 补全及 man 手册 | x86_64 musl 静态链接 |
+| **Linux (Fedora / RHEL)** | `bjtu-mcp-1.1.1-1.x86_64.rpm` | 系统安装包，含 Shell 补全及 man 手册 | x86_64 musl 静态链接 |
+| **通用 Linux / WSL** | `bjtu-mcp-1.1.1-linux-x86_64.tar.gz` | 解压即用，附 Codex 配置示例与配套 Skill | x86_64 musl 静态链接 |
 
 ---
 
@@ -129,6 +133,40 @@ env_vars = ["CAMPUS_AGENT_ACCOUNT", "CAMPUS_AGENT_ALLOW", "CAMPUS_COHORT", "CAMP
 命令行版可直接在当前 PowerShell 会话中运行 `codex`。桌面版需在 Windows「用户环境变量」中设置 `CAMPUS_AGENT_ACCOUNT` 为本人学号，再完全退出并重启客户端。其他 stdio 客户端同样填写程序绝对路径、参数 `mcp` 和账号环境变量。
 
 首次接入后在客户端调用 `sync_status` 核对各模块同步时间。配套 Skill、账号绑定、分级授权与卸载回滚步骤详见 **[AI Agent 部署指南](AGENTS.md)**，定时同步及早晚简报详见 **[自动化配置示例](integrations/codex/automations.md)**。
+
+### 4. Linux / WSL（x86_64）
+
+前往 [Releases](https://github.com/Tak1naa/BJTU_MCP/releases/latest) 下载对应安装包与 `SHA256SUMS.txt`，在下载目录执行 `sha256sum -c SHA256SUMS.txt --ignore-missing`，确认所选文件显示 OK 后按发行版任选一种安装方式。
+
+```bash
+# Ubuntu / Debian / Linux Mint
+sudo apt install ./bjtu-mcp_1.1.1_amd64.deb
+
+# Fedora / RHEL 系列
+sudo dnf install ./bjtu-mcp-1.1.1-1.x86_64.rpm
+
+# 通用 Linux / WSL（无需 root 权限）
+mkdir -p "$HOME/.local/opt/bjtu-mcp"
+tar -xzf bjtu-mcp-1.1.1-linux-x86_64.tar.gz -C "$HOME/.local/opt/bjtu-mcp"
+"$HOME/.local/opt/bjtu-mcp/campus" --version
+```
+
+系统包安装至 `/usr/bin/campus`，与轻量版 `campus-bjtu` 占用同一路径。已安装轻量版且需并存的同学请选用通用压缩包并指定程序绝对路径。两个版本默认共用 `~/.local/share/campus-portal` 与 `~/.config/campus-portal`，修改前请备份。
+
+```bash
+# 在本人交互式 Bash 终端执行。便携版请改用下方注释中的路径
+exe=/usr/bin/campus
+# exe="$HOME/.local/opt/bjtu-mcp/campus"
+"$exe" -q config set homework.legacy_http off
+"$exe" -q config set courseware.legacy_http off
+read -rp '本人学号: ' CAMPUS_AGENT_ACCOUNT
+export CAMPUS_AGENT_ACCOUNT
+"$exe" --json auth login --user "$CAMPUS_AGENT_ACCOUNT" --no-remember --no-shortcut
+"$exe" agent init
+"$exe" agent refresh
+```
+
+将 [Linux 配置示例](integrations/codex/config.linux.toml) 合并至 `~/.codex/config.toml`，按实际安装位置填写 `command` 绝对路径（不使用 `~`），从同一终端启动 Codex。桌面提醒需图形会话与 `notify-send`，登录会话保存默认依赖系统密钥服务。WSL 或纯 SSH 环境请先核对密钥服务可用性。
 
 ---
 

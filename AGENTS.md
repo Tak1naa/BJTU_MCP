@@ -1,4 +1,12 @@
-# 给 AI Agent 的部署指南 (Windows x64)
+# 给 AI Agent 的部署指南 (Linux / Windows x64)
+
+## Linux / WSL（x86_64）
+
+请先确认 MCP 客户端运行在 Linux 环境。按 [Linux 安装教程](README.md#4-linux--wslx86_64) 校验 SHA-256。默认解压至当前用户独立空目录，系统包与 Lite 存在文件冲突，不自动卸载或替换。已安装时先确认目标程序版本与路径。由用户本人在本地终端完成登录、初始化及同步。
+
+合并 [Linux 配置示例](integrations/codex/config.linux.toml) 至用户 Codex 配置，保留原有服务并使用实际绝对路径。需继承当前账号环境变量。授权、技能安装与验收沿用下文第三、四节，用户目录改用 `$HOME`。系统包配套说明位于 `/usr/share/doc/bjtu-mcp/`。回滚时恢复原客户端配置，仅删除本次解压的程序目录，保留共享缓存和密钥。
+
+## Windows x64
 
 请先读完再执行。目标是让当前 Windows 用户的客户端成功调用 `campus`。请用中文说明本次修改的范围，不要替用户登录或索取密码。
 

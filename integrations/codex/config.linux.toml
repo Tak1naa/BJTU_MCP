@@ -1,0 +1,4 @@
+[mcp_servers.campus]
+command = "/usr/bin/campus"
+args = ["mcp"]
+env_vars = ["CAMPUS_AGENT_ACCOUNT", "CAMPUS_AGENT_ALLOW", "CAMPUS_COHORT", "CAMPUS_PROGRAM_IDS", "CAMPUS_SLEEP"]

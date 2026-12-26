@@ -1,0 +1,30 @@
+name: Linux x86_64
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y musl-tools rpm rpm2cpio cpio
+          rustup target add x86_64-unknown-linux-musl
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test --locked --workspace
+      - run: cargo build --locked --release --target x86_64-unknown-linux-musl -p campus-cli
+      - run: |
+          python3 scripts/package-linux.py target/x86_64-unknown-linux-musl/release/campus --output artifacts/linux
+          bash scripts/test-linux.sh artifacts/linux
+          cd artifacts/linux
+          sha256sum *.tar.gz *.deb *.rpm > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v6
+        with:
+          name: linux-x86_64
+          path: artifacts/linux/*
+          if-no-files-found: error
