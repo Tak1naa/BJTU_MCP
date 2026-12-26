@@ -4,7 +4,7 @@
 
 <h1 align="center">BJTU_MCP · 交大自由行 MCP</h1>
 
-<p align="center"><strong>Version 1.1.1 (`campus`)</strong></p>
+<p align="center"><strong>Version 1.1.2 (`campus`)</strong></p>
 
 <p align="center">
   <em>面向北京交通大学学生的 Rust 原生校园服务终端、全屏工作台与本地 MCP 服务端 —— 课表、作业、考试、邮件与学业进度统一查询，支持 Codex 及通用 MCP 客户端接入。如对你有帮助，欢迎点亮 Star。二次分发与修改请遵守下方署名与协议要求。</em>
@@ -80,12 +80,12 @@
 
 Windows x64 二进制由 GitHub Actions 原生构建，Linux x86_64 采用 musl 静态链接。发布包附带 **`SHA256SUMS.txt`** 校验文件。
 
-| 平台 | 发布文件示例（`1.1.1`） | 压缩 / 安装说明 | 二进制特性 |
+| 平台 | 发布文件示例（`1.1.2`） | 压缩 / 安装说明 | 二进制特性 |
 | --- | --- | --- | --- |
-| **Windows 10 / 11 (x64)** | `bjtu-mcp-1.1.1-windows-x64.zip` | 绿色压缩包，内含 `campus.exe`、专属图标、PowerShell 启动脚本、Codex 配置示例与配套 Skill | 原生 x86-64 PE，CLI / TUI / MCP 单文件集成 |
-| **Linux (Debian / Ubuntu)** | `bjtu-mcp_1.1.1_amd64.deb` | 系统安装包，含 Shell 补全及 man 手册 | x86_64 musl 静态链接 |
-| **Linux (Fedora / RHEL)** | `bjtu-mcp-1.1.1-1.x86_64.rpm` | 系统安装包，含 Shell 补全及 man 手册 | x86_64 musl 静态链接 |
-| **通用 Linux / WSL** | `bjtu-mcp-1.1.1-linux-x86_64.tar.gz` | 解压即用，附 Codex 配置示例与配套 Skill | x86_64 musl 静态链接 |
+| **Windows 10 / 11 (x64)** | `bjtu-mcp-1.1.2-windows-x64.zip` | 绿色压缩包，内含 `campus.exe`、专属图标、PowerShell 启动脚本、Codex 配置示例与配套 Skill | 原生 x86-64 PE，CLI / TUI / MCP 单文件集成 |
+| **Linux (Debian / Ubuntu)** | `bjtu-mcp_1.1.2_amd64.deb` | 系统安装包，含 Shell 补全及 man 手册 | x86_64 musl 静态链接 |
+| **Linux (Fedora / RHEL)** | `bjtu-mcp-1.1.2-1.x86_64.rpm` | 系统安装包，含 Shell 补全及 man 手册 | x86_64 musl 静态链接 |
+| **通用 Linux / WSL** | `bjtu-mcp-1.1.2-linux-x86_64.tar.gz` | 解压即用，附 Codex 配置示例与配套 Skill | x86_64 musl 静态链接 |
 
 ---
 
@@ -95,7 +95,7 @@ Windows x64 二进制由 GitHub Actions 原生构建，Linux x86_64 采用 musl 
 
 ### 1. Windows 10 / 11
 
-1. 下载 **`bjtu-mcp-1.1.1-windows-x64.zip`** 与 **`SHA256SUMS.txt`**，在下载目录打开 PowerShell，运行 `Get-FileHash .\bjtu-mcp-1.1.1-windows-x64.zip -Algorithm SHA256`，核对哈希值一致后解压至固定文件夹（例如 `D:\Apps\BJTU_MCP`）。
+1. 下载 **`bjtu-mcp-1.1.2-windows-x64.zip`** 与 **`SHA256SUMS.txt`**，在下载目录打开 PowerShell，运行 `Get-FileHash .\bjtu-mcp-1.1.2-windows-x64.zip -Algorithm SHA256`，核对哈希值一致后解压至固定文件夹（例如 `D:\Apps\BJTU_MCP`）。
 2. **直接双击 `campus.exe`** 进入交互式登录向导，按提示输入学号与 MIS 密码（密码输入时不显示字符属正常保护），登录后可创建桌面快捷方式并自动同步全部页面数据。仅需按模块同步的同学请跳过双击登录，直接按下节操作。
 3. 若启动时提示缺少 `VCRUNTIME140.dll`，请安装 [Microsoft Visual C++ x64 运行库](https://aka.ms/vs/17/release/vc_redist.x64.exe)。
 
@@ -140,14 +140,14 @@ env_vars = ["CAMPUS_AGENT_ACCOUNT", "CAMPUS_AGENT_ALLOW", "CAMPUS_COHORT", "CAMP
 
 ```bash
 # Ubuntu / Debian / Linux Mint
-sudo apt install ./bjtu-mcp_1.1.1_amd64.deb
+sudo apt install ./bjtu-mcp_1.1.2_amd64.deb
 
 # Fedora / RHEL 系列
-sudo dnf install ./bjtu-mcp-1.1.1-1.x86_64.rpm
+sudo dnf install ./bjtu-mcp-1.1.2-1.x86_64.rpm
 
 # 通用 Linux / WSL（无需 root 权限）
 mkdir -p "$HOME/.local/opt/bjtu-mcp"
-tar -xzf bjtu-mcp-1.1.1-linux-x86_64.tar.gz -C "$HOME/.local/opt/bjtu-mcp"
+tar -xzf bjtu-mcp-1.1.2-linux-x86_64.tar.gz -C "$HOME/.local/opt/bjtu-mcp"
 "$HOME/.local/opt/bjtu-mcp/campus" --version
 ```
 

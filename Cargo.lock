@@ -465,7 +465,7 @@ checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
 
 [[package]]
 name = "campus-cli"
-version = "1.1.1"
+version = "1.1.2"
 dependencies = [
  "anstyle",
  "assert_cmd",
@@ -496,7 +496,7 @@ dependencies = [
 
 [[package]]
 name = "campus-core"
-version = "1.1.1"
+version = "1.1.2"
 dependencies = [
  "jiff 0.2.46",
  "proptest",
@@ -510,7 +510,7 @@ dependencies = [
 
 [[package]]
 name = "campus-db"
-version = "1.1.1"
+version = "1.1.2"
 dependencies = [
  "argon2",
  "campus-core",
@@ -531,7 +531,7 @@ dependencies = [
 
 [[package]]
 name = "campus-mcp"
-version = "1.1.1"
+version = "1.1.2"
 dependencies = [
  "campus-service",
  "rmcp",
@@ -540,7 +540,7 @@ dependencies = [
 
 [[package]]
 name = "campus-net"
-version = "1.1.1"
+version = "1.1.2"
 dependencies = [
  "base64 0.22.1",
  "campus-core",
@@ -569,7 +569,7 @@ dependencies = [
 
 [[package]]
 name = "campus-service"
-version = "1.1.1"
+version = "1.1.2"
 dependencies = [
  "campus-core",
  "campus-db",
@@ -582,7 +582,7 @@ dependencies = [
 
 [[package]]
 name = "campus-sync"
-version = "1.1.1"
+version = "1.1.2"
 dependencies = [
  "campus-core",
  "campus-db",
